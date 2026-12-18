@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — ScamShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">S</span>
+            <span>ScamShield</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#analyzer">Analyze</a>
+            <a href="/check-number">Check Number</a>
+            <a href="/scan">Link Scan</a>
+            <a href="/scan-app">App Scan</a>
+            <a href="/report">Report</a>
+            <a href="/safety">Safety Guide</a>
+            {% if current_user %}
+            <a href="/logout" class="nav-login-btn" title="Log out of {{ current_user }}">
+                <svg class="nav-login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21a8 8 0 0 0-16 0"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Logout ({{ current_user }})</span>
+            </a>
+            {% else %}
+            <a href="/login" class="nav-login-btn active">
+                <svg class="nav-login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21a8 8 0 0 0-16 0"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Login</span>
+            </a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page-wrap">
+        <div class="page-card">
+            <div class="pill">
+                <span class="pill-dot"></span>
+                <span>Account Access</span>
+            </div>
+            <h1>Login to ScamShield</h1>
+            <p class="page-subtitle">Sign in or create an account so reports are linked to a user and stay spam-free.</p>
+
+            {% if current_user %}
+            <div class="ok-box" style="margin-top: 0; margin-bottom: 18px;">
+                You are logged in as <strong>{{ current_user }}</strong>.
+            </div>
+            <div class="action-row">
+                <a href="/report" class="btn-primary" style="flex: 1;">Go to Report</a>
+                <a href="/logout" class="btn-secondary" style="flex: 1;">Logout</a>
+            </div>
+            {% else %}
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="field-group">
+                    <label class="field-label" for="username">Name / Username</label>
+                    <input id="username" name="username" type="text" class="dark-input" placeholder="Enter your name or username" required>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="password">Password</label>
+                    <input id="password" name="password" type="password" class="dark-input" placeholder="Enter password" required>
+                </div>
+
+                <div class="sample-row" style="margin-top: 0; margin-bottom: 16px;">
+                    <button type="button" class="sample-btn" onclick="fillDemo()">
+                        Use Demo Account (demo / demo123)
+                    </button>
+                </div>
+
+                <div class="action-row" style="margin-top: 0;">
+                    <button type="submit" name="action" value="login" class="check-btn">Login</button>
+                    <button type="submit" name="action" value="register" class="clear-btn">Sign Up</button>
+                </div>
+            </form>
+            {% endif %}
+
+            {% if error %}
+            <div class="warn-box">{{ error }}</div>
+            {% endif %}
+        </div>
+    </main>
+
+    <script>
+        function fillDemo() {
+            document.getElementById("username").value = "demo";
+            document.getElementById("password").value = "demo123";
+        }
+    </script>
+</body>
+</html>
